@@ -1,6 +1,7 @@
 package com.learning.springexceptionvalidation.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotEmpty;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -20,6 +21,7 @@ public class Alien {
     @Column(name = "NAME", unique = true, nullable = false, updatable = false)
     private String name;
     @Column(name = "AGE")
+    @NotEmpty(message = "Age is mandatory")
     private String age;
 
 
