@@ -1,0 +1,23 @@
+<configuration>
+    <appender name="Console" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d %level %logger - %msg - %X%n</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="File" class="ch.qos.logback.core.FileAppender">
+        <file>logs/alienlogs.log</file>
+        <append>false</append>
+        <encoder>
+            <pattern>%d %level %logger - %msg - %X%n</pattern>
+        </encoder>
+    </appender>
+    <logger name="com.learning.springexceptionvalidation.controller.HomeController" level="INFO" additivity="false">
+        <appender-ref ref="File"/>
+        <appender-ref ref="Console"/>
+    </logger>
+
+    <root level="INFO">
+        <appender-ref ref="Console"/>
+    </root>
+</configuration>
