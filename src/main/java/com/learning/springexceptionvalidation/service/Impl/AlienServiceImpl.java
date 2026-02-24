@@ -1,6 +1,7 @@
 package com.learning.springexceptionvalidation.service.Impl;
 
 import com.learning.springexceptionvalidation.entity.Alien;
+import com.learning.springexceptionvalidation.exception.AlienNotFoundException;
 import com.learning.springexceptionvalidation.repository.AlienRepository;
 import com.learning.springexceptionvalidation.service.AlienService;
 import org.slf4j.Logger;
@@ -27,7 +28,7 @@ public class AlienServiceImpl implements AlienService {
 
     @Override
     public Alien getAlienById(Long id) {
-        Alien alien = alienRepository.findById(id).orElseThrow(() -> new RuntimeException("Alien id not found"));
+        Alien alien = alienRepository.findById(id).orElseThrow(() -> new AlienNotFoundException());
         log.info("Service: getAlienById - {}", alien);
         return alien;
     }

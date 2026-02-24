@@ -2,6 +2,7 @@ package com.learning.springexceptionvalidation.controller;
 
 import com.learning.springexceptionvalidation.entity.Alien;
 import com.learning.springexceptionvalidation.service.AlienService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -21,11 +22,12 @@ public class HomeController {
         return ResponseEntity.status(HttpStatus.OK)
                 .body("UP");
     }
+
     @PostMapping("/alien-create")
-    public ResponseEntity<?> createAlien(@RequestBody Alien alien) {
+    public ResponseEntity<?> createAlien(@Valid @RequestBody Alien alien) {
         Long alienId = alienService.saveAlien(alien);
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body("Alien Created Successfully : "+alienId);
+                .body("Alien Created Successfully : " + alienId);
     }
 
     @GetMapping("/alien/{id}")
